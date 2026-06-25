@@ -265,4 +265,14 @@ if st.button("Analyze Resume", type="primary"):
             st.markdown("---")
 
     except Exception as e:
-        st.error(f"An error occurred: {str(e)}")
+        msg = str(e)
+        low = msg.lower()
+        if "poppler" in low or "unable to get page count" in low or "pdf2image" in low:
+            st.error(
+                "An error occurred while processing the PDF: poppler (required by pdf2image) may not be installed or accessible. "
+                "Install poppler and add its `bin` folder to your PATH, or set the POPPLER_PATH environment variable."
+            )
+            with st.expander("Troubleshooting details"):
+                st.write(msg)
+        else:
+            st.error(f"An error occurred: {msg}")
