@@ -1,0 +1,11 @@
+streamlit
+nltk
+scikit-learn
+PyPDF2
+pandas
+matplotlib
+flask
+flask-cors
+python-dotenv
+pdf2image
+pytesseract
